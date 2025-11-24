@@ -1,0 +1,63 @@
+Q2
+import pandas as pd
+from itertools import combinations
+
+# Load groceries dataset
+df = pd.read_csv("C:/Users/Lenovo/Downloads/Groceries_dataset.csv/Groceries_dataset.csv", header=None)
+
+# Convert each row into a list (transaction)
+transactions = df.values.tolist()
+
+# Minimum support = 0.25
+min_support = 0.25
+min_count = int(min_support * len(transactions))
+
+# Function to calculate support count
+def get_support(items):
+    count = 0
+    for t in transactions:
+        if set(items).issubset(set(t)):
+            count += 1
+    return count
+
+# Step 1: Find all unique items
+unique_items = set()
+for row in transactions:
+    for item in row:
+        if str(item) != "nan":
+            unique_items.add(item)
+
+unique_items = list(unique_items)
+
+# Step 2: Frequent 1-itemsets
+frequent_itemsets = {}
+L1 = []
+
+for item in unique_items:
+    support = get_support([item])
+    if support >= min_count:
+        L1.append([item])
+        frequent_itemsets[frozenset([item])] = support
+
+# Step 3: Generate frequent 2-itemsets, 3-itemsets, ...
+current_L = L1
+k = 2
+
+while current_L:
+    candidates = []
+    all_items = sorted(list(set([i for sub in current_L for i in sub])))
+
+    for combo in combinations(all_items, k):
+        support = get_support(combo)
+        if support >= min_count:
+            candidates.append(list(combo))
+            frequent_itemsets[frozenset(combo)] = support
+
+    current_L = candidates
+    k += 1
+
+# Print frequent itemsets
+print("Frequent Itemsets (Support ≥ 0.25):")
+for itemset, count in frequent_itemsets.items():
+    sup = count / len(transactions)
+    print(list(itemset), "Support:", round(sup, 2))

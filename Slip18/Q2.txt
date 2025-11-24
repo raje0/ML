@@ -1,0 +1,33 @@
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import r2_score
+
+df = pd.read_csv("C:/Users/Lenovo/Downloads/Position_Salaries.csv")
+
+
+X = df[['Level']]
+y = df['Salary']
+
+poly = PolynomialFeatures(degree=4)
+X_poly = poly.fit_transform(X)
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X_poly, y, test_size=0.2, random_state=42
+)
+
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+pred = model.predict(X_test)
+print("R2 Score:", r2_score(y_test, pred))
+
+sample_11 = pd.DataFrame({'Level':[11]})
+sample_12 = pd.DataFrame({'Level':[12]})
+
+pred_11 = model.predict(poly.transform(sample_11))[0]
+pred_12 = model.predict(poly.transform(sample_12))[0]
+
+print("Predicted Salary (Level 11):", pred_11)
+print("Predicted Salary (Level 12):", pred_12)

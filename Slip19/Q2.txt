@@ -1,0 +1,39 @@
+Q2
+import pandas as pd
+from sklearn.preprocessing import LabelEncoder
+from sklearn.model_selection import train_test_split
+from sklearn.naive_bayes import GaussianNB
+from sklearn.metrics import accuracy_score
+
+df = pd.read_csv("C:/Users/Lenovo/Downloads/weatherHistory.csv/weatherHistory.csv")
+
+
+df['Rain'] = df['Precip Type'].apply(lambda x: 1 if x == 'rain' else 0)
+
+df = df.dropna()
+
+X = df[['Temperature (C)', 'Humidity', 'Wind Speed (km/h)',
+        'Visibility (km)', 'Pressure (millibars)']]
+
+y = df['Rain']
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+model = GaussianNB()
+model.fit(X_train, y_train)
+
+pred = model.predict(X_test)
+
+print("Accuracy:", accuracy_score(y_test, pred))
+
+sample = pd.DataFrame({
+    'Temperature (C)': [12],
+    'Humidity': [0.80],
+    'Wind Speed (km/h)': [10],
+    'Visibility (km)': [14],
+    'Pressure (millibars)': [1016]
+})
+
+print("Prediction (1 = Rain, 0 = No Rain):", model.predict(sample)[0])

@@ -1,0 +1,39 @@
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+
+# Load space-separated dataset
+df = pd.read_csv("C:/Users/Lenovo/Downloads/housing.csv", sep="\s+", header=None)
+
+# Rename columns
+df.columns = [
+    "CRIM", "ZN", "INDUS", "CHAS", "NOX", "RM", "AGE",
+    "DIS", "RAD", "TAX", "PTRATIO", "B", "LSTAT", "PRICE"
+]
+
+print("Dataset loaded successfully:")
+print(df.head())
+
+# Check null values
+print("\nNull values:")
+print(df.isnull().sum())
+
+# Remove nulls
+df = df.dropna()
+
+# Features and target
+X = df.drop("PRICE", axis=1)
+y = df["PRICE"]
+
+# Train-test split
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+
+# Train model
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+# Predict
+y_pred = model.predict(X_test)
+
+print("\nActual Prices:", list(y_test[:5]))
+print("Predicted Prices:", list(y_pred[:5]))

@@ -1,0 +1,15 @@
+Q2
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.preprocessing import LabelEncoder
+
+df = pd.read_csv("C:/Users/Lenovo/Downloads/Iris.csv")
+
+le = LabelEncoder()
+df['Species'] = le.fit_transform(df['Species'])
+
+plt.scatter(df['SepalLengthCm'], df['SepalWidthCm'], c=df['Species'])
+plt.xlabel("Sepal Length")
+plt.ylabel("Sepal Width")
+plt.title("Iris Scatter Plot")
+plt.show()

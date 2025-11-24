@@ -1,0 +1,20 @@
+Q2
+import pandas as pd
+from sklearn.cluster import KMeans
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("C:/Users/Lenovo/Downloads/Employee_Salary_Dataset.csv")
+df = df.dropna()
+
+X = df[['Salary']]
+
+kmeans = KMeans(n_clusters=3, random_state=42)
+df['IncomeCluster'] = kmeans.fit_predict(X)
+
+print(df[['Salary','IncomeCluster']])
+
+plt.scatter(df['Salary'], df['IncomeCluster'])
+plt.xlabel('Salary')
+plt.ylabel('Cluster')
+plt.title('Employee Income Clusters')
+plt.show()

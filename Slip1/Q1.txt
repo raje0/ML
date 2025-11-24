@@ -1,0 +1,56 @@
+import pandas as pd
+from itertools import combinations
+
+# Groceries dataset (sample)
+dataset = [
+    ['bread', 'milk'],
+    ['bread', 'diapers', 'beer', 'eggs'],
+    ['milk', 'diapers', 'beer', 'coke'],
+    ['bread', 'milk', 'diapers', 'beer'],
+    ['bread', 'milk', 'diapers', 'coke']
+]
+
+# Convert dataset to DataFrame of transactions
+df = pd.DataFrame({'items': dataset})
+
+# Flatten all items to count support
+all_items = []
+for items in dataset:
+    for i in items:
+        all_items.append(i)
+
+unique_items = sorted(list(set(all_items)))
+
+# Minimum support threshold
+min_support = 0.25
+min_count = min_support * len(dataset)
+
+# Function to calculate support
+def get_support(itemset):
+    count = 0
+    for transaction in dataset:
+        if set(itemset).issubset(transaction):
+            count += 1
+    return count / len(dataset)
+
+# 1-itemset support
+L1 = []
+for item in unique_items:
+    sup = get_support([item])
+    if sup >= min_support:
+        L1.append(([item], sup))
+
+print("Frequent 1-itemsets:")
+for item, sup in L1:
+    print(item, "→ Support:", round(sup, 2))
+
+# 2-itemsets
+L2 = []
+for combo in combinations(unique_items, 2):
+    sup = get_support(combo)
+    if sup >= min_support:
+        L2.append((list(combo), sup))
+
+print("\nFrequent 2-itemsets:")
+for item, sup in L2:
+    print(item, "→ Support:", round(sup, 2))

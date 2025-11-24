@@ -1,0 +1,22 @@
+Q2
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import accuracy_score
+
+df = pd.read_csv("C:/Users/Lenovo/Downloads/Iris.csv")
+
+X = df.iloc[:, 1:-1].values
+y = df.iloc[:, -1].values
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+model = KNeighborsClassifier(n_neighbors=5)
+model.fit(X_train, y_train)
+
+pred = model.predict(X_test)
+
+print("Accuracy:", accuracy_score(y_test, pred))
+
+sample = [[5.1, 3.5, 1.4, 0.2]]
+print("Predicted Class:", model.predict(sample))

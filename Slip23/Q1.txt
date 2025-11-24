@@ -1,0 +1,46 @@
+Q1
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.metrics import r2_score
+
+# Load Dataset
+df = pd.read_csv("C:/Users/Lenovo/Downloads/Position_Salaries.csv")
+
+X = df[['Level']]
+y = df['Salary']
+
+# Simple Linear Regression
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+lin_model = LinearRegression()
+lin_model.fit(X_train, y_train)
+lin_pred = lin_model.predict(X_test)
+lin_r2 = r2_score(y_test, lin_pred)
+
+# Polynomial Regression
+poly = PolynomialFeatures(degree=4)
+X_poly = poly.fit_transform(X)
+
+X_poly_train, X_poly_test, y_train, y_test = train_test_split(
+    X_poly, y, test_size=0.2, random_state=42
+)
+
+poly_model = LinearRegression()
+poly_model.fit(X_poly_train, y_train)
+poly_pred = poly_model.predict(X_poly_test)
+poly_r2 = r2_score(y_test, poly_pred)
+
+print("Simple Linear Regression R2 Score:", lin_r2)
+print("Polynomial Regression R2 Score:", poly_r2)
+
+# Prediction for Level 11 & 12 (FIXED)
+level_11 = poly.transform(pd.DataFrame({'Level':[11]}))
+level_12 = poly.transform(pd.DataFrame({'Level':[12]}))
+
+pred_11 = poly_model.predict(level_11)[0]
+pred_12 = poly_model.predict(level_12)[0]
+
+print("Predicted Salary for Level 11:", pred_11)
+print("Predicted Salary for Level 12:", pred_12)

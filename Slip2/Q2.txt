@@ -1,0 +1,61 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.preprocessing import StandardScaler
+from sklearn.cluster import AgglomerativeClustering
+from scipy.cluster.hierarchy import dendrogram, linkage
+
+# ----------------------------------------------------
+# 1. Load Dataset
+# ----------------------------------------------------
+df = pd.read_csv("C:/Users/Lenovo/Downloads/Wholesale customers data.csv")
+
+print("Dataset Head:")
+print(df.head())
+
+# ----------------------------------------------------
+# 2. Check for Null Values
+# ----------------------------------------------------
+print("\nNull Values:")
+print(df.isnull().sum())
+
+df = df.dropna()      # remove nulls if any
+
+# ----------------------------------------------------
+# 3. Select Features for Clustering
+# ----------------------------------------------------
+X = df[['Fresh', 'Milk', 'Grocery', 'Frozen', 'Detergents_Paper', 'Delicassen']]
+
+# ----------------------------------------------------
+# 4. Standardize Data
+# ----------------------------------------------------
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+# ----------------------------------------------------
+# 5. Plot Dendrogram
+# ----------------------------------------------------
+plt.figure(figsize=(10, 6))
+linked = linkage(X_scaled, method='ward')
+dendrogram(linked)
+plt.title("Dendrogram - Agglomerative Clustering")
+plt.xlabel("Samples")
+plt.ylabel("Distance")
+plt.show()
+
+# ----------------------------------------------------
+# 6. Agglomerative Clustering (Decide clusters from dendrogram)
+# ----------------------------------------------------
+model = AgglomerativeClustering(n_clusters=3, linkage='ward')
+labels = model.fit_predict(X_scaled)
+
+df['Cluster'] = labels
+
+print("\nCluster Labels:")
+print(df[['Fresh', 'Milk', 'Grocery', 'Frozen', 'Detergents_Paper', 'Delicassen', 'Cluster']].head())
+
+# ----------------------------------------------------
+# 7. Summary of Each Cluster
+# ----------------------------------------------------
+summary = df.groupby('Cluster').mean()
+print("\nCluster-wise Annual Spending Summary:")
+print(summary)

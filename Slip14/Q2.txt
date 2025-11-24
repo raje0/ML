@@ -1,0 +1,21 @@
+Q2
+import pandas as pd
+
+data = {
+    'Name': ['Amit', 'Sneha', None, 'Rahul'],
+    'Age': [25, None, 30, 22],
+    'City': ['Mumbai', 'Pune', 'Delhi', None]
+}
+
+df = pd.DataFrame(data)
+
+print("Original DataFrame:")
+print(df)
+
+print("\nNull Values:")
+print(df.isnull().sum())
+
+df = df.dropna()
+
+print("\nDataFrame After Removing Nulls:")
+print(df)

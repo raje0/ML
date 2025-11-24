@@ -1,0 +1,23 @@
+Q1
+from sklearn.datasets import fetch_20newsgroups
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.naive_bayes import MultinomialNB
+from sklearn.metrics import accuracy_score
+
+data = fetch_20newsgroups(subset='train')
+test = fetch_20newsgroups(subset='test')
+
+vectorizer = TfidfVectorizer()
+X_train = vectorizer.fit_transform(data.data)
+X_test = vectorizer.transform(test.data)
+
+model = MultinomialNB()
+model.fit(X_train, data.target)
+
+pred = model.predict(X_test)
+
+print("Accuracy:", accuracy_score(test.target, pred))
+
+sample = ["SpaceX launches new rocket into orbit"]
+sample_vec = vectorizer.transform(sample)
+print("Predicted Category:", data.target_names[model.predict(sample_vec)[0]])

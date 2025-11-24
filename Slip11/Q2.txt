@@ -1,0 +1,29 @@
+Q2
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score
+
+df = pd.read_csv("C:/Users/Lenovo/Downloads/banknote+authentication/data_banknote_authentication.txt",
+                 header=None)
+
+df.columns = ['variance', 'skewness', 'curtosis', 'entropy', 'class']
+
+X = df.drop('class', axis=1)
+y = df['class']
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42)
+
+model = DecisionTreeClassifier()
+model.fit(X_train, y_train)
+
+pred = model.predict(X_test)
+
+print("Accuracy:", accuracy_score(y_test, pred))
+
+sample = pd.DataFrame(
+    [[3.5, 8.2, -2.8, -0.44]],
+    columns=['variance', 'skewness', 'curtosis', 'entropy']
+)
+print("Prediction (0=Forged, 1=Genuine):", model.predict(sample))

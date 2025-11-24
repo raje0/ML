@@ -1,0 +1,39 @@
+Q1
+import pandas as pd
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import r2_score
+
+# Load dataset
+df = pd.read_csv("C:/Users/Lenovo/Downloads/HousingPrice.csv")
+
+# Select feature (area) and target (price)
+X = df[['area']]
+y = df['price']
+
+# Polynomial transformation
+poly = PolynomialFeatures(degree=3)   # You may use degree 2, 3, or 4
+X_poly = poly.fit_transform(X)
+
+# Train-test split
+X_train, X_test, y_train, y_test = train_test_split(
+    X_poly, y, test_size=0.2, random_state=42
+)
+
+# Train Polynomial Regression model
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+# Predict
+y_pred = model.predict(X_test)
+
+# Accuracy
+print("R2 Score:", r2_score(y_test, y_pred))
+
+# Predict price for a sample house
+sample_area = pd.DataFrame({'area': [3000]})
+sample_area_poly = poly.transform(sample_area)
+predicted_price = model.predict(sample_area_poly)[0]
+
+print("Predicted Price for area=3000:", predicted_price)

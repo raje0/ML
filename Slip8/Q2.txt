@@ -1,0 +1,19 @@
+Q2
+import pandas as pd
+from sklearn.preprocessing import LabelEncoder
+from sklearn.tree import DecisionTreeClassifier
+
+df = pd.read_csv("C:/Users/Lenovo/Downloads/play_tennis.csv")
+df = df.drop(columns=['day'])
+
+le = LabelEncoder()
+df = df.apply(le.fit_transform)
+
+X = df.drop('play', axis=1)
+y = df['play']
+
+model = DecisionTreeClassifier()
+model.fit(X, y)
+
+sample = pd.DataFrame([[2,1,0,1]], columns=X.columns)
+print("Prediction:", model.predict(sample))

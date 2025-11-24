@@ -1,0 +1,24 @@
+import pandas as pd
+from sklearn.preprocessing import LabelEncoder
+from sklearn.tree import DecisionTreeClassifier
+
+df = pd.read_csv("C:/Users/Lenovo/Downloads/PlayTennis.csv")
+
+le = LabelEncoder()
+df = df.apply(le.fit_transform)
+
+X = df.drop('play', axis=1)
+y = df['play']
+
+model = DecisionTreeClassifier()
+model.fit(X, y)
+
+# Example input (Sunny, Hot, High, Weak)
+sample = pd.DataFrame({
+    'outlook': [le.fit(df['outlook']).transform([0])[0]],
+    'temp': [le.fit(df['temp']).transform([1])[0]],
+    'humidity': [le.fit(df['humidity']).transform([0])[0]],
+    'windy': [le.fit(df['windy']).transform([0])[0]]
+})
+
+print("Prediction (1 = Yes Play, 0 = No Play):", model.predict(sample)[0])

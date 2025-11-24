@@ -1,0 +1,50 @@
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import r2_score
+
+# -----------------------------------------
+# 1. Load the Dataset
+# -----------------------------------------
+df = pd.read_csv("C:/Users/Lenovo/Downloads/housing.csv", sep="\s+", header=None)
+print("Dataset Head:")
+print(df.head())
+
+# -----------------------------------------
+# 2. Remove Null Values
+# -----------------------------------------
+print("\nNull Values:")
+print(df.isnull().sum())
+
+df = df.dropna()
+
+# -----------------------------------------
+# 3. Split Dataset into X and y
+# -----------------------------------------
+# X = all columns except last
+# y = last column (house price)
+X = df.iloc[:, :-1]
+y = df.iloc[:, -1]
+
+# Split into train (80%) and test (20%)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# -----------------------------------------
+# 4. Train Multiple Linear Regression Model
+# -----------------------------------------
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+# -----------------------------------------
+# 5. Predict on Test Data
+# -----------------------------------------
+y_pred = model.predict(X_test)
+
+print("\nActual Prices:", list(y_test[:5]))
+print("Predicted Prices:", list(y_pred[:5]))
+
+# -----------------------------------------
+# 6. Check Model Accuracy
+# -----------------------------------------
+score = r2_score(y_test, y_pred)
+print("\nR² Score (Accuracy):", score)

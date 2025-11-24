@@ -1,0 +1,61 @@
+Q1
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import accuracy_score
+
+from sklearn.ensemble import RandomForestClassifier, AdaBoostClassifier
+from sklearn.ensemble import VotingClassifier, StackingClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.svm import SVC
+from sklearn.tree import DecisionTreeClassifier
+
+df = pd.read_csv("C:/Users/Lenovo/Downloads/diabetes.csv")
+
+X = df.drop('Outcome', axis=1)
+y = df['Outcome']
+
+scaler = StandardScaler()
+X = scaler.fit_transform(X)
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+rf = RandomForestClassifier(n_estimators=100)
+rf.fit(X_train, y_train)
+rf_pred = rf.predict(X_test)
+rf_acc = accuracy_score(y_test, rf_pred)
+
+ada = AdaBoostClassifier(n_estimators=100)
+ada.fit(X_train, y_train)
+ada_pred = ada.predict(X_test)
+ada_acc = accuracy_score(y_test, ada_pred)
+
+voting = VotingClassifier(
+    estimators=[
+        ('lr', LogisticRegression()),
+        ('svc', SVC(probability=True)),
+        ('dt', DecisionTreeClassifier())
+    ],
+    voting='soft'
+)
+voting.fit(X_train, y_train)
+voting_pred = voting.predict(X_test)
+voting_acc = accuracy_score(y_test, voting_pred)
+
+stack = StackingClassifier(
+    estimators=[
+        ('lr', LogisticRegression()),
+        ('svc', SVC(probability=True))
+    ],
+    final_estimator=LogisticRegression()
+)
+stack.fit(X_train, y_train)
+stack_pred = stack.predict(X_test)
+stack_acc = accuracy_score(y_test, stack_pred)
+
+print("Random Forest Accuracy:", rf_acc)
+print("AdaBoost Accuracy:", ada_acc)
+print("Voting Classifier Accuracy:", voting_acc)
+print("Stacking Classifier Accuracy:", stack_acc)
